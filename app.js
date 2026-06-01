@@ -2,51 +2,38 @@ const express = require('express');
 const app = express();
 
 app.use(express.json());
+
 app.use(express.static('public'));
 
-const messages = [];
+app.post('/api/condition', (req, res) => {
 
-app.get('/', (req, res) => {
-  res.send('トップページです');
-});
+  const { username, mood, comment } = req.body;
 
-app.get('/about', (req, res) => {
-  res.send('自己紹介ページです');
-});
-
-app.get('/time', (req, res) => {
-  const now = new Date().toLocaleString('ja-jp');
-  res.send('現在時刻:' + now);
-});
-
-app.get("/api/test", (req, res) => {
-  res.json({ message: "APIが動いています", status: "ok" });
-});
-
-app.get('/status', (req, res) => {
-  res.json({
-    status: 'OK',
-    message: 'サーバーが動いています'
-  });
-});
-
-app.get("/api/messages", (req, res) => {
-  res.json(messages);
-});
-
-app.post("/api/messages", (req, res) => {
-  const { username, text } = req.body;
-
-  const newMessage = {
-    id: messages.length + 1,
+  const newCondition = {
     username,
-    text
+    mood,
+    comment
   };
 
-  messages.push(newMessage);
-  res.json(newMessage);
+  console.log(newCondition);
+
+  res.json(newCondition);
+});
+
+app.get('/api/condition', (req, res) => {
+
+  const conditions = [
+    {
+      id: 1,
+      username: 'suzuki',
+      mood: 'happy',
+      comment: '今日はよく眠れた'
+    }
+  ];
+
+  res.json(conditions);
 });
 
 app.listen(3000, () => {
-  console.log('サーバーが起動しました: http://localhost:3000');
+  console.log('Server running on port 3000');
 });

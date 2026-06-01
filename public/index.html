@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>メンタルコンディションアプリ</title>
+</head>
+<body>
+  <h1>メンタルコンディション入力</h1>
+
+  <input type="text" id="username" placeholder="名前">
+  <input type="text" id="mood" placeholder="気分">
+  <input type="text" id="comment" placeholder="コメント">
+
+  <button onclick="sendData()">送信</button>
+
+  <script>
+    async function sendData() {
+      const username = document.getElementById('username').value;
+      const mood = document.getElementById('mood').value;
+      const comment = document.getElementById('comment').value;
+
+      const response = await fetch('/api/condition', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          username,
+          mood,
+          comment
+        })
+      });
+
+      const data = await response.json();
+      console.log(data);
+    }
+  </script>
+</body>
+</html>
